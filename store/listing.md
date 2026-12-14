@@ -95,4 +95,4 @@ PhotoReel Pro (one-time payment): 1080p Full HD, no watermark.
 Постав усі три галочки-підтвердження (не продаю дані, не використовую для інших цілей, не для кредитоспроможності).
 
 ## Посилання на політику конфіденційності
-https://github.com/pooricher88/PhotoReel/blob/main/PRIVACY.md
+https://pooricher88.github.io/PhotoReel/privacy.html
