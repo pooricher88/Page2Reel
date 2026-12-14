@@ -555,6 +555,14 @@ chrome.storage.onChanged.addListener((changes, area) => {
 /* ---------- Pro ---------- */
 
 function updatePlanUI() {
+  if (!LICENSE_CONFIG.proEnabled) {
+    // Продаж Pro вимкнено: усе безкоштовно, показуємо лише кнопку підтримки.
+    $('#planBadge').hidden = true;
+    $('#proBtn').hidden = true;
+    $('#qualityNote').hidden = true;
+    return;
+  }
+  $('#proBtn').hidden = false;
   const pro = License.isPro();
   $('#planBadge').textContent = pro ? 'PRO' : 'FREE';
   $('#planBadge').className = pro ? 'badge-pro' : 'badge-free';
@@ -571,6 +579,25 @@ function proMessage(text, ok = false) {
   const el = $('#proMsg');
   el.textContent = text;
   el.style.color = ok ? '#8fe08f' : '#ff8a8a';
+}
+
+function bindDonate() {
+  $('#monoLink').href = SUPPORT.monobank;
+  $('#paypalEmail').value = SUPPORT.paypal;
+  const open = () => { $('#donateMsg').textContent = ''; $('#donateModal').hidden = false; };
+  $('#donateBtn').addEventListener('click', open);
+  $('#donateClose').addEventListener('click', () => { $('#donateModal').hidden = true; });
+  $('#donateModal').addEventListener('click', (e) => { if (e.target.id === 'donateModal') $('#donateModal').hidden = true; });
+  $('#copyPaypal').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(SUPPORT.paypal);
+    } catch (e) {
+      $('#paypalEmail').select();
+      document.execCommand('copy');
+    }
+    $('#donateMsg').textContent = 'Пошту PayPal скопійовано ✓';
+  });
+  if (location.hash === '#support') open();
 }
 
 function bindPro() {
@@ -611,6 +638,7 @@ function bindPro() {
   bindSettings();
   bindGrid();
   bindPro();
+  bindDonate();
   updatePlanUI();
   License.refresh().then(() => { updatePlanUI(); update(); });
   renderGrid();

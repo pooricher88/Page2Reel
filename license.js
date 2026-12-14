@@ -2,6 +2,9 @@
 // Інструкція з налаштування: docs/SETUP.md
 
 const LICENSE_CONFIG = {
+  // false — продаж Pro вимкнено: усі функції безкоштовні (1080p, без водяного знака).
+  // Щоб увімкнути продаж Pro (потрібен власний домен для Creem), постав true і заповни buyUrl.
+  proEnabled: false,
   // URL твого Cloudflare Worker, наприклад: 'https://photoreel-license.твій-нік.workers.dev'
   server: 'https://photoreel-license.rnail4sell.workers.dev',
   // Посилання на оплату Pro (Share link продукту в Creem), наприклад: 'https://www.creem.io/payment/prod_xxx'
@@ -14,10 +17,11 @@ const License = {
   state: { key: '', instanceId: '', valid: false, checkedAt: 0 },
 
   configured() {
-    return !!LICENSE_CONFIG.server;
+    return LICENSE_CONFIG.proEnabled && !!LICENSE_CONFIG.server;
   },
 
   isPro() {
+    if (!LICENSE_CONFIG.proEnabled) return true;
     return !!this.state.valid;
   },
 

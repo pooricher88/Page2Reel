@@ -189,6 +189,10 @@ $('#editor').addEventListener('click', () => {
   chrome.tabs.create({ url: chrome.runtime.getURL('editor.html') });
 });
 
+$('#support').addEventListener('click', () => {
+  chrome.tabs.create({ url: chrome.runtime.getURL('editor.html#support') });
+});
+
 $('#clear').addEventListener('click', async () => {
   await chrome.storage.local.set({ photos: [], removed: [] });
   setStatus('Колекцію очищено.');

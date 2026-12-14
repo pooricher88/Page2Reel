@@ -9,7 +9,8 @@
   <header>
     <h1>🎞️ Page2Reel <span id="planBadge" class="badge-free">FREE</span></h1>
     <div id="summary"></div>
-    <button id="proBtn" class="pro-btn">⭐ Отримати Pro</button>
+    <button id="donateBtn" class="donate-btn">❤ Підтримати автора</button>
+    <button id="proBtn" class="pro-btn" hidden>⭐ Отримати Pro</button>
   </header>
 
   <main>
@@ -178,7 +179,37 @@
     </div>
   </div>
 
+  <div id="donateModal" class="modal" hidden>
+    <div class="card">
+      <button class="close" id="donateClose">×</button>
+      <h2>❤ Підтримати Page2Reel</h2>
+      <p>Page2Reel безкоштовний і без реклами. Якщо він тобі допоміг, можеш підтримати розробку будь-якою сумою. Дякую! 🇺🇦</p>
+
+      <div class="donate-block">
+        <div>
+          <h3>🇺🇦 monobank (картка, Apple Pay, Google Pay)</h3>
+          <p class="muted">Відкриється офіційна сторінка банки monobank: вводиш суму і платиш.</p>
+          <a id="monoLink" class="btn mono" target="_blank" rel="noopener">Підтримати через monobank</a>
+        </div>
+        <img src="icons/jar-qr.png" alt="QR monobank" class="qr" title="Скануй камерою телефона">
+      </div>
+
+      <div class="donate-block">
+        <div>
+          <h3>🌍 PayPal (from abroad)</h3>
+          <p class="muted">Send any amount to this PayPal email (Friends &amp; Family):</p>
+          <div class="keyrow">
+            <input id="paypalEmail" readonly>
+            <button id="copyPaypal">Скопіювати</button>
+          </div>
+        </div>
+      </div>
+      <p id="donateMsg" class="muted"></p>
+    </div>
+  </div>
+
   <script src="lib/mp4-muxer.js"></script>
+  <script src="support.js"></script>
   <script src="license.js"></script>
   <script src="renderer.js"></script>
   <script src="editor.js"></script>

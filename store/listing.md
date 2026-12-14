@@ -25,8 +25,7 @@ Page2Reel перетворює фото з будь-якого сайту на �
 
 Конфіденційність: усе обробляється на твоєму комп'ютері. Фото й відео нікуди не завантажуються.
 
-Безкоштовна версія: без обмежень за тривалістю, відео в 720p з невеликим водяним знаком.
-Page2Reel Pro (разова оплата): 1080p (Full HD) і без водяного знака.
+Повністю безкоштовно: 1080p (Full HD), без водяного знака, без реклами й обмежень. За бажанням можна підтримати автора.
 
 ## Full description (English)
 Page2Reel turns photos from any website into a ready-to-post MP4 video.
@@ -47,8 +46,7 @@ Features:
 
 Privacy: everything runs locally on your computer. Photos and videos are never uploaded.
 
-Free: no length limits, 720p video with a small watermark.
-Page2Reel Pro (one-time payment): 1080p Full HD, no watermark.
+Completely free: 1080p Full HD, no watermark, no ads, no limits. You can optionally support the developer.
 
 ## Категорія
 Фото (Photos)
@@ -75,8 +73,8 @@ Page2Reel Pro (one-time payment): 1080p Full HD, no watermark.
 (EN: Injects the photo-finder script into the page, only when the user clicks "Collect photos". It only reads image URLs and optionally scrolls the page to load lazy images.)
 
 **storage**
-Зберігає локально колекцію фото, налаштування відео і стан ліцензії Pro.
-(EN: Stores the photo collection, video settings and Pro license state locally.)
+Зберігає локально колекцію фото і налаштування відео.
+(EN: Stores the photo collection and video settings locally.)
 
 **unlimitedStorage**
 Колекція може містити сотні адрес фото, тому стандартного ліміту сховища може не вистачити.
@@ -90,8 +88,7 @@ Page2Reel Pro (one-time payment): 1080p Full HD, no watermark.
 Ні, я не використовую віддалений код. (No, I am not using remote code.)
 
 ## Використання даних (Data usage)
-Відміть: **Authentication information** (бо для Pro ліцензійний ключ надсилається на сервер перевірки).
-Решту пунктів не відмічай.
+Нічого не відмічай: розширення не збирає жодних даних користувачів.
 Постав усі три галочки-підтвердження (не продаю дані, не використовую для інших цілей, не для кредитоспроможності).
 
 ## Посилання на політику конфіденційності
