@@ -1,4 +1,4 @@
-// Cloudflare Worker — посередник між розширенням PhotoReel і Creem.
+// Cloudflare Worker — посередник між розширенням Page2Reel і Creem.
 // Секретний API-ключ Creem зберігається тут (у змінній CREEM_API_KEY), а не в розширенні.
 // Налаштування: docs/SETUP.md
 //
@@ -34,7 +34,7 @@ export default {
 
     const key = String(body.key || '').trim().slice(0, 200);
     if (!key) return json({ valid: false, error: 'No key' }, 400);
-    const instanceName = String(body.instanceName || 'PhotoReel').slice(0, 100);
+    const instanceName = String(body.instanceName || 'Page2Reel').slice(0, 100);
     const instanceId = String(body.instanceId || '').slice(0, 200);
 
     const { pathname } = new URL(request.url);

@@ -515,7 +515,7 @@ async function startExport() {
     const stamp = new Date().toISOString().slice(0, 19).replace(/[T:]/g, '-');
     const a = $('#download');
     a.href = resultUrl;
-    a.download = `photoreel-${stamp}.mp4`;
+    a.download = `page2reel-${stamp}.mp4`;
     a.hidden = false;
 
     const video = $('#result');

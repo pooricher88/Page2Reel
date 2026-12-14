@@ -51,7 +51,7 @@ const License = {
     if (!this.configured()) throw new Error('Оплату Pro ще не налаштовано.');
     key = String(key || '').trim();
     if (!key) throw new Error('Встав ключ, який прийшов на пошту після оплати.');
-    const instanceName = 'PhotoReel-' + crypto.randomUUID().slice(0, 8);
+    const instanceName = 'Page2Reel-' + crypto.randomUUID().slice(0, 8);
     const d = await this.call('/activate', { key, instanceName });
     if (!d.valid) throw new Error(this.errorText(d));
     this.state = { key, instanceId: d.instanceId || '', valid: true, checkedAt: Date.now() };

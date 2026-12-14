@@ -1,16 +1,16 @@
 # Тексти для Chrome Web Store (копіюй як є)
 
 ## Назва
-PhotoReel — фото у відео
+Page2Reel — фото у відео
 
 ## Короткий опис (до 132 символів)
 Збирай фото з будь-якого сайту і роби з них MP4-слайдшоу для TikTok, Reels, Shorts і YouTube за хвилину.
 
 ## Повний опис (українська)
-PhotoReel перетворює фото з будь-якого сайту на готове відео MP4.
+Page2Reel перетворює фото з будь-якого сайту на готове відео MP4.
 
 Як це працює:
-1. Відкрий сторінку сайту і натисни на іконку PhotoReel.
+1. Відкрий сторінку сайту і натисни на іконку Page2Reel.
 2. «Зібрати фото з цієї сторінки»: розширення саме прокрутить сторінку і знайде всі фото.
 3. У редакторі налаштуй відео і натисни «Створити MP4».
 
@@ -26,13 +26,13 @@ PhotoReel перетворює фото з будь-якого сайту на �
 Конфіденційність: усе обробляється на твоєму комп'ютері. Фото й відео нікуди не завантажуються.
 
 Безкоштовна версія: без обмежень за тривалістю, відео в 720p з невеликим водяним знаком.
-PhotoReel Pro (разова оплата): 1080p (Full HD) і без водяного знака.
+Page2Reel Pro (разова оплата): 1080p (Full HD) і без водяного знака.
 
 ## Full description (English)
-PhotoReel turns photos from any website into a ready-to-post MP4 video.
+Page2Reel turns photos from any website into a ready-to-post MP4 video.
 
 How it works:
-1. Open a web page and click the PhotoReel icon.
+1. Open a web page and click the Page2Reel icon.
 2. "Collect photos from this page": the extension scrolls the page and finds every photo.
 3. Adjust the video in the editor and click "Create MP4".
 
@@ -48,7 +48,7 @@ Features:
 Privacy: everything runs locally on your computer. Photos and videos are never uploaded.
 
 Free: no length limits, 720p video with a small watermark.
-PhotoReel Pro (one-time payment): 1080p Full HD, no watermark.
+Page2Reel Pro (one-time payment): 1080p Full HD, no watermark.
 
 ## Категорія
 Фото (Photos)
@@ -95,4 +95,4 @@ PhotoReel Pro (one-time payment): 1080p Full HD, no watermark.
 Постав усі три галочки-підтвердження (не продаю дані, не використовую для інших цілей, не для кредитоспроможності).
 
 ## Посилання на політику конфіденційності
-https://pooricher88.github.io/PhotoReel/privacy.html
+https://pooricher88.github.io/Page2Reel/privacy.html

@@ -224,7 +224,7 @@ function drawWatermark(ctx, W, H) {
   ctx.shadowColor = 'rgba(0,0,0,0.6)';
   ctx.shadowBlur = fs * 0.3;
   ctx.fillStyle = 'rgba(255,255,255,0.8)';
-  ctx.fillText('PhotoReel', W - pad, H - pad);
+  ctx.fillText('Page2Reel', W - pad, H - pad);
   ctx.restore();
 }
 
