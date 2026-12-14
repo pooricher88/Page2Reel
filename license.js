@@ -3,7 +3,7 @@
 
 const LICENSE_CONFIG = {
   // URL твого Cloudflare Worker, наприклад: 'https://photoreel-license.твій-нік.workers.dev'
-  server: '',
+  server: 'https://photoreel-license.rnail4sell.workers.dev',
   // Посилання на оплату Pro (Share link продукту в Creem), наприклад: 'https://www.creem.io/payment/prod_xxx'
   buyUrl: '',
 };
