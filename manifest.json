@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "PhotoReel — фото у відео",
+  "version": "2.0.0",
+  "description": "Збирає фото з сайту і робить з них MP4-слайдшоу з налаштуванням тривалості, кількості фото і переходів.",
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "PhotoReel",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

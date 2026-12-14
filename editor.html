@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>PhotoReel — редактор відео</title>
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header>
+    <h1>🎞️ PhotoReel <span id="planBadge" class="badge-free">FREE</span></h1>
+    <div id="summary"></div>
+    <button id="proBtn" class="pro-btn">⭐ Отримати Pro</button>
+  </header>
+
+  <main>
+    <aside id="settings">
+      <section>
+        <h2>Кадр</h2>
+        <label>Формат
+          <select id="format">
+            <option value="1920x1080">16:9 — 1920×1080 (YouTube)</option>
+            <option value="1280x720">16:9 — 1280×720</option>
+            <option value="1080x1920">9:16 — 1080×1920 (TikTok, Reels, Shorts)</option>
+            <option value="720x1280">9:16 — 720×1280</option>
+            <option value="1080x1080">1:1 — 1080×1080 (Instagram)</option>
+            <option value="1080x1350">4:5 — 1080×1350 (Instagram)</option>
+          </select>
+        </label>
+        <p class="muted" id="qualityNote">У безкоштовній версії відео зберігається в 720p з водяним знаком. <a href="#" id="qualityLink">Pro: 1080p без знака</a></p>
+        <label>Як вписувати фото
+          <select id="fit">
+            <option value="blur">Розмитий фон</option>
+            <option value="black">Чорні смуги</option>
+            <option value="cover">Обрізати (на весь кадр)</option>
+          </select>
+        </label>
+        <div class="row">
+          <label>FPS
+            <select id="fps">
+              <option value="24">24</option>
+              <option value="30">30</option>
+              <option value="60">60</option>
+            </select>
+          </label>
+          <label>Якість, Мбіт/с
+            <input type="number" id="bitrate" min="1" max="40" step="1">
+          </label>
+        </div>
+      </section>
+
+      <section>
+        <h2>Час показу</h2>
+        <label>Секунд на одне фото
+          <input type="number" id="perPhoto" min="0.2" max="60" step="0.1">
+        </label>
+        <label>Перехід
+          <select id="transition">
+            <option value="none">Без переходу</option>
+            <option value="fade">Плавне затухання</option>
+          </select>
+        </label>
+        <label data-show-transition>Тривалість переходу, с
+          <input type="number" id="transDur" min="0.1" max="5" step="0.1">
+        </label>
+        <label class="check"><input type="checkbox" id="zoom"> Легкий зум (ефект Кена Бернса)</label>
+      </section>
+
+      <section>
+        <h2>Обмеження відео</h2>
+        <div class="radios">
+          <label class="check"><input type="radio" name="limitMode" value="none"> Без обмеження (всі вибрані фото)</label>
+          <label class="check"><input type="radio" name="limitMode" value="count"> За кількістю фото</label>
+          <label class="check"><input type="radio" name="limitMode" value="duration"> За тривалістю відео</label>
+        </div>
+
+        <div class="sub" data-show-limit="count">
+          <label>Скільки фото
+            <input type="number" id="limitCount" min="1" step="1">
+          </label>
+        </div>
+
+        <div class="sub" data-show-limit="duration">
+          <label>Тривалість відео, секунд
+            <input type="number" id="limitSeconds" min="1" step="1">
+          </label>
+          <div class="radios">
+            <label class="check"><input type="radio" name="durationMode" value="fixed"> Фіксований час на фото (зайві фото не потраплять)</label>
+            <label class="check"><input type="radio" name="durationMode" value="fit"> Підігнати всі фото під тривалість</label>
+          </div>
+          <label data-show-fit>Мінімум секунд на фото
+            <input type="number" id="minPerPhoto" min="0.1" step="0.1">
+          </label>
+        </div>
+
+        <label>Порядок / які фото брати першими
+          <select id="order">
+            <option value="page">Як у списку (можна перетягувати)</option>
+            <option value="reverse">З кінця списку</option>
+            <option value="random">Випадково</option>
+          </select>
+        </label>
+        <button id="shuffle" data-show-random>🔀 Перемішати ще раз</button>
+      </section>
+
+      <section>
+        <h2>Фільтр</h2>
+        <label class="check"><input type="checkbox" id="skipDuplicates"> Пропускати повтори (те саме фото в різних розмірах)</label>
+        <label class="check"><input type="checkbox" id="skipAvatars"> Пропускати аватарки, логотипи та іконки</label>
+        <p class="muted">Розпізнає їх за круглою формою та назвами на сайті (avatar, profile, logo…).</p>
+        <label>Пропускати фото, показані на сайті меншими за, px
+          <input type="number" id="minShown" min="0" step="10">
+        </label>
+        <p class="muted">Аватарка може бути 300×300, але на сторінці вона 40–80 px, а справжнє фото велике. 0 вимикає цей фільтр.</p>
+        <label>Пропускати файли менші за, px
+          <input type="number" id="minSize" min="0" step="50">
+        </label>
+        <p class="muted">Клік по відсіяному фото бере його у відео вручну.</p>
+      </section>
+    </aside>
+
+    <div id="workspace">
+      <div class="stage">
+        <div class="screen">
+          <canvas id="preview"></canvas>
+          <video id="result" controls hidden></video>
+        </div>
+        <div class="buttons">
+          <button id="play">▶ Перегляд</button>
+          <button id="stop">■ Стоп</button>
+          <button id="render" class="primary">🎬 Створити MP4</button>
+          <button id="cancel" hidden>Скасувати</button>
+          <a id="download" class="btn primary" hidden>⬇ Завантажити відео</a>
+        </div>
+        <div id="progress" hidden>
+          <div class="bar"><div id="bar"></div></div>
+          <span id="progressText"></span>
+        </div>
+      </div>
+
+      <div class="gridhead">
+        <h2>Фото в колекції <span id="photoCount"></span></h2>
+        <div>
+          <button id="all">Вибрати всі</button>
+          <button id="none">Зняти всі</button>
+          <button id="removeBad">Прибрати непридатні фото</button>
+          <button id="clear" class="danger">Очистити колекцію</button>
+        </div>
+      </div>
+      <p class="muted">Клік: увімкнути або вимкнути фото (відсіяне фільтром — взяти вручну). Перетягування: змінити порядок. Номер у кутку показує місце фото у відео.</p>
+      <div id="grid"></div>
+      <div id="empty" class="muted" hidden>Колекція порожня. Відкрий сайт, натисни на іконку PhotoReel і «Зібрати фото з цієї сторінки».</div>
+    </div>
+  </main>
+
+  <div id="proModal" class="modal" hidden>
+    <div class="card">
+      <button class="close" id="proClose">×</button>
+      <h2>⭐ PhotoReel Pro</h2>
+      <ul>
+        <li>Якість <b>1080p (Full HD)</b> замість 720p</li>
+        <li><b>Без водяного знака</b></li>
+        <li>Разова оплата, без підписки</li>
+      </ul>
+      <div id="proFree">
+        <a id="buyLink" class="btn primary" target="_blank" rel="noopener">Купити Pro</a>
+        <p class="muted">Після оплати ключ прийде на пошту. Встав його сюди:</p>
+        <div class="keyrow">
+          <input id="keyInput" placeholder="XXXXX-XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false">
+          <button id="activate" class="primary">Активувати</button>
+        </div>
+      </div>
+      <div id="proActive" hidden>
+        <p>✅ Pro активовано. Ключ: <code id="keyShow"></code></p>
+        <button id="deactivate">Відв'язати ключ від цього браузера</button>
+        <p class="muted">Відв'яжи, якщо хочеш перенести Pro на інший комп'ютер.</p>
+      </div>
+      <p id="proMsg"></p>
+    </div>
+  </div>
+
+  <script src="lib/mp4-muxer.js"></script>
+  <script src="license.js"></script>
+  <script src="renderer.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

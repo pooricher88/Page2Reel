@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>PhotoReel</title>
+  <style>
+    body { width: 300px; margin: 0; padding: 14px; font: 14px system-ui, sans-serif; background: #15171c; color: #e8e8ea; }
+    h1 { font-size: 17px; margin: 0 0 4px; }
+    .muted { color: #9aa0aa; font-size: 12px; }
+    .count { margin: 10px 0; font-size: 15px; }
+    .count b { color: #7cc4ff; }
+    button { width: 100%; padding: 9px; margin-top: 8px; border: 0; border-radius: 8px; font: inherit; cursor: pointer; background: #2a2e37; color: #e8e8ea; }
+    button:hover { background: #343945; }
+    button.primary { background: #2f7cf6; color: #fff; font-weight: 600; }
+    button.primary:hover { background: #4a8ff8; }
+    button.danger { background: transparent; color: #ff8a8a; font-size: 12px; padding: 4px; }
+    button:disabled { opacity: .5; cursor: default; }
+    label { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; font-size: 13px; }
+    #status { min-height: 18px; margin-top: 10px; font-size: 12px; color: #b8e0a0; }
+  </style>
+</head>
+<body>
+  <h1>🎞️ PhotoReel</h1>
+  <div class="muted">Збирай фото зі сторінок сайту, потім зроби з них відео.</div>
+  <div class="count">У колекції: <b id="count">0</b> фото</div>
+  <label><input type="checkbox" id="scroll" checked> Прокрутити сторінку до низу, щоб підвантажились усі фото</label>
+  <button id="collect" class="primary">➕ Зібрати фото з цієї сторінки</button>
+  <button id="editor">🎬 Відкрити редактор відео</button>
+  <button id="clear" class="danger">Очистити колекцію</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
